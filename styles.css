@@ -1,0 +1,163 @@
+:root {
+    --primary-color: #4361ee;
+    /* Modern Blue */
+    --primary-hover: #3f37c9;
+    --accent-color: #f72585;
+    /* Modern Pink/Red accent */
+    --bg-color: #f8f9fa;
+    --text-color: #2b2d42;
+    --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    /* Slight transparency */
+    --navbar-bg: rgba(255, 255, 255, 0.85);
+    --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    /* Soft Pastel Gradient */
+}
+
+[data-bs-theme="dark"] {
+    --bg-color: #1a1a2e;
+    --text-color: #e9ecef;
+    --card-bg: rgba(22, 33, 62, 0.95);
+    --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+    --primary-color: #4cc9f0;
+    --navbar-bg: rgba(22, 33, 62, 0.85);
+    --bg-gradient: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    /* Deep spaced gradient */
+}
+
+body {
+    background: var(--bg-gradient) !important;
+    background-attachment: fixed !important;
+    color: var(--text-color);
+    font-family: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    /* Cleaner font stack */
+    transition: color 0.3s;
+    padding-bottom: 50px;
+    min-height: 100vh;
+}
+
+/* Navbar overrides */
+/* Navbar overrides */
+.navbar {
+    background-color: var(--navbar-bg) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar-nav .nav-link,
+.navbar-brand {
+    color: var(--text-color) !important;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-brand:hover {
+    color: var(--primary-color) !important;
+    transform: translateY(-1px);
+}
+
+/* Navbar Buttons (Logout, Theme Toggle) */
+.navbar .btn-outline-light {
+    color: var(--text-color);
+    border-color: var(--text-color);
+}
+
+.navbar .btn-outline-light:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+/* Card overrides */
+/* Card overrides */
+.card {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    background-color: var(--card-bg);
+    backdrop-filter: blur(5px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.15);
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+/* Button overrides */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-success {
+    background-color: #2e7d32;
+    /* Academic Green */
+    border-color: #2e7d32;
+}
+
+/* Form controls */
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(13, 71, 161, 0.25);
+}
+
+/* Headings */
+h3,
+h4,
+h5 {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Mobile specific already present in files, but we keep container logic here if needed? 
+   No, let's keep the specific media queries in the HTML files or move them here. 
+   Moving them here is cleaner. */
+
+@media (max-width: 700px) {
+    .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    /* Index page card specific */
+    body>.card {
+        max-width: 100% !important;
+        width: 100vw !important;
+        border-radius: 0;
+    }
+}
+
+/* Locked Semester Input Styles */
+.locked-semester-input {
+    background-color: #e8f5e9;
+    /* Light Green for Light Mode */
+    color: #198754;
+    /* Success text color */
+}
+
+[data-bs-theme="dark"] .locked-semester-input {
+    background-color: #132e18;
+    /* Dark Green for Dark Mode */
+    color: #75b798;
+    /* Light Green text */
+    border-color: #198754;
+}

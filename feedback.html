@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CGPA Predictor - Feedback</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- EmailJS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">CGPA Predictor</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="upload.html">Upload</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="predict.html">Predict & Export</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="feedback.html" style="color: yellow;">Suggestions</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-light me-2" id="themeToggleBtn" title="Switch Theme">🌙</button>
+                    <button id="btnLogout" class="btn btn-outline-light btn-sm">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="mb-3 text-center">Suggestions & Feedback</h4>
+                        <p class="text-muted text-center mb-4">
+                            We'd love to hear from you! Share your thoughts to help us improve.
+                        </p>
+
+                        <form id="feedbackForm">
+                            <div class="mb-3">
+                                <label for="userName" class="form-label">Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="userName" placeholder="Your Name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="userEmail" class="form-label">Email Address <span
+                                        class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="userEmail" placeholder="name@example.com"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="feedbackMessage" class="form-label">Message <span
+                                        class="text-danger">*</span></label>
+                                <textarea class="form-control" id="feedbackMessage" rows="5"
+                                    placeholder="Tell us what you think..." required></textarea>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary" id="btnSubmitFeedback">
+                                    <span id="btnText">Submit Feedback</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="theme.js"></script>
+    <script src="auth.js"></script>
+    <script src="feedback.js"></script>
+
+</body>
+
+</html>
